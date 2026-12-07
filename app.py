@@ -1343,7 +1343,26 @@ def consulta():
             "prioridade": prioridade
         })
 
-    lista.sort(key=lambda x: x["prioridade"])
+    # ==========================================
+    # ORDENAR PELA VALIDADE MAIS PRÓXIMA
+    # ==========================================
+
+    def ordenar_validade(item):
+
+        try:
+            data = datetime.strptime(
+                item["produto"].validade,
+                "%d/%m/%Y"
+            ).date()
+
+            return (0, data, item["produto"].id)
+
+        except (ValueError, TypeError):
+
+            return (1, datetime.max.date(), item["produto"].id)
+
+
+    lista.sort(key=ordenar_validade)
 
     # ==========================
     # HISTÓRICO DE CONSULTA
